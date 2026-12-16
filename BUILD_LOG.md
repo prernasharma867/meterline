@@ -20,5 +20,23 @@
 ### Session 4: Version Control & Build Documentation
 - Created `BUILD_LOG.md` and prepared the first Git commit for the Day 1 Meterline foundation.
 
-### Next Steps (Day 2)
-- Build the interactive Workload Input form and deterministic JavaScript Cost Engine.
+---
+
+## Day 2 & Beyond: Workload Input, Persistence, Cost Engine & Optimization UI
+
+### Workload Configuration, Validation & `localStorage` Persistence
+- Built `src/data/modelCatalog.js` with 6 AI providers (3 tiers each), task types, quality requirements, and lookup helpers.
+- Built dependent dropdowns (`ProviderSelect.js`, `ModelSelect.js`) that reset `modelId` automatically when the provider changes.
+- Created `src/utils/validateWorkload.js` and `WorkloadMetricsFields.js` with validation for monthly requests, input/output tokens, task/quality selections, and `0–100%` prefix/batch ranges.
+- Built `WorkloadManager.js` and `WorkloadList.js` with `localStorage` persistence (`meterline_workloads_v1`), single workload removal, form reset, and clear-all controls.
+- Fixed duplicate header/footer rendering between layout and page, and tested form/persistence flows (`TC-01` to `TC-10`).
+
+### Deterministic Cost Engine & Optimization Comparison UI
+- Built `src/utils/calculateWorkloadCost.js` to calculate monthly baseline cost, optimized cost, prompt-caching savings, batch-processing savings, and quality-aware tier routing (`Must stay frontier`, `Good enough is fine`, `Cheapest that works`).
+- Built `CostComparisonPanel.js`, wired it into `WorkloadManager.js`, and added **Savings Breakdown by Lever** (`Model Routing`, `Prefix Cache`, `Batch Processing`).
+- Verified cost comparison test cases (`CT-01` to `CT-04`) and pushed commit `7fd4b98` to `origin/main`.
+
+### Sample Workloads & Summary Label Polish
+- Created `src/data/sampleWorkloads.js` and added the **Load Sample Workloads** button in `WorkloadManager.js` for one-click loading of realistic preset workloads.
+- Adjusted top summary card label spacing in `src/app/globals.css` so labels like `Baseline / Month` and `Est. Monthly Savings` display cleanly without clipping.
+- Updated `BUILD_LOG.md` to preserve Day 1 history alongside all newer milestones.
