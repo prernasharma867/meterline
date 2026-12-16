@@ -60,6 +60,30 @@ export default function CostComparisonPanel({ workloads }) {
             </div>
           </div>
 
+          <div className="savings-levers-box" aria-label="Savings breakdown by lever">
+            <p className="levers-heading">Savings Breakdown by Lever</p>
+            <div className="savings-levers-grid">
+              <div className="lever-chip">
+                <span className="lever-title">Model Routing</span>
+                <strong className="lever-amount">
+                  {formatUsd(summary.totalModelRoutingSavings)}
+                </strong>
+              </div>
+              <div className="lever-chip">
+                <span className="lever-title">Prefix Cache</span>
+                <strong className="lever-amount">
+                  {formatUsd(summary.totalPrefixSavings)}
+                </strong>
+              </div>
+              <div className="lever-chip">
+                <span className="lever-title">Batch Processing</span>
+                <strong className="lever-amount">
+                  {formatUsd(summary.totalBatchSavings)}
+                </strong>
+              </div>
+            </div>
+          </div>
+
           <ul className="comparison-items-list">
             {summary.items.map((item, index) => (
               <li key={item.workloadId} className="comparison-card">

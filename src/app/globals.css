@@ -828,3 +828,48 @@ a {
   font-size: 0.86rem;
   font-weight: 600;
 }
+/* Portfolio Savings Levers Breakdown */
+.savings-levers-box {
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.levers-heading {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.savings-levers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 600px) {
+  .savings-levers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lever-chip {
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lever-title {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.lever-amount {
+  font-size: 0.92rem;
+  font-weight: 700;
+}

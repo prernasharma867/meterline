@@ -5,6 +5,7 @@ import {
   createEmptyWorkloadDraft,
   validateWorkloadDraft,
 } from "@/utils/validateWorkload";
+import { createPresetWorkloadItems } from "@/data/sampleWorkloads";
 import ProviderSelect from "@/components/workload/ProviderSelect";
 import ModelSelect from "@/components/workload/ModelSelect";
 import WorkloadMetricsFields from "@/components/workload/WorkloadMetricsFields";
@@ -111,6 +112,11 @@ export default function WorkloadManager() {
     setErrors({});
   }
 
+  function handleLoadSampleWorkloads() {
+    const presetItems = createPresetWorkloadItems();
+    setWorkloads((prev) => [...prev, ...presetItems]);
+  }
+
   function handleResetDraft() {
     setDraft(createEmptyWorkloadDraft());
     setErrors({});
@@ -164,6 +170,13 @@ export default function WorkloadManager() {
           <div className="workload-form-actions">
             <button type="submit" className="btn-primary-action">
               Add Workload
+            </button>
+            <button
+              type="button"
+              className="btn-secondary-outline"
+              onClick={handleLoadSampleWorkloads}
+            >
+              Load Sample Workloads
             </button>
             <button
               type="button"
