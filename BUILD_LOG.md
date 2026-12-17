@@ -40,3 +40,9 @@
 - Created `src/data/sampleWorkloads.js` and added the **Load Sample Workloads** button in `WorkloadManager.js` for one-click loading of realistic preset workloads.
 - Adjusted top summary card label spacing in `src/app/globals.css` so labels like `Baseline / Month` and `Est. Monthly Savings` display cleanly without clipping.
 - Updated `BUILD_LOG.md` to preserve Day 1 history alongside all newer milestones.
+
+## Day 3 — AI-Powered Plain-English Workload Intake (Gemini API)
+- **Server Route Handler (`src/app/api/extract-workloads/route.js`):** Built `POST /api/extract-workloads` using `@google/genai` and `gemini-3.5-flash-lite` with server-side `GEMINI_API_KEY`, input validation and `2000`-character limit, `15s` timeout, catalog-grounded system instructions, and structured JSON output.
+- **Schema Validation & Normalization (`src/utils/validateAiWorkloads.js`):** Validated model output against `PROVIDERS`, `getModelsByProvider`, `TASK_TYPES`, and `QUALITY_REQUIREMENTS` from `src/data/modelCatalog.js`, tracking `inferredFields`, `warnings`, and `notes` without fabricating missing values.
+- **Frontend Review UI (`src/components/workload/AiIntakePanel.js`, `WorkloadManager.js`, `globals.css`):** Added plain-English workload intake, modern generate button with loading/error states, editable draft cards, and safe appending into existing workloads and cost comparison.
+- **Prompt Documentation (`PROMPTS.md`):** Documented model configuration, prompt design rules, schema fields, and per-request guardrails.

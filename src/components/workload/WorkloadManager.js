@@ -1,5 +1,5 @@
 "use client";
-
+import AiIntakePanel from "./AiIntakePanel";
 import { useEffect, useState } from "react";
 import {
   createEmptyWorkloadDraft,
@@ -46,6 +46,10 @@ export default function WorkloadManager() {
       console.warn("Could not save workloads to localStorage:", error);
     }
   }, [workloads, hasHydrated]);
+
+  function handleImportAiWorkloads(newWorkloads) {
+  setWorkloads((prev) => [...prev, ...newWorkloads]);
+}
 
   function handleProviderChange(nextProviderId) {
     setDraft((prev) => ({
@@ -133,6 +137,8 @@ export default function WorkloadManager() {
   return (
     <div className="workload-workspace">
       <div className="workspace-left-column">
+        <AiIntakePanel onImportWorkloads={handleImportAiWorkloads} />
+
         <form
           className="workload-form-card"
           onSubmit={handleSubmit}
