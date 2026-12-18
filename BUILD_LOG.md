@@ -46,3 +46,16 @@
 - **Schema Validation & Normalization (`src/utils/validateAiWorkloads.js`):** Validated model output against `PROVIDERS`, `getModelsByProvider`, `TASK_TYPES`, and `QUALITY_REQUIREMENTS` from `src/data/modelCatalog.js`, tracking `inferredFields`, `warnings`, and `notes` without fabricating missing values.
 - **Frontend Review UI (`src/components/workload/AiIntakePanel.js`, `WorkloadManager.js`, `globals.css`):** Added plain-English workload intake, modern generate button with loading/error states, editable draft cards, and safe appending into existing workloads and cost comparison.
 - **Prompt Documentation (`PROMPTS.md`):** Documented model configuration, prompt design rules, schema fields, and per-request guardrails.
+
+## Day 4 — Deterministic Cost Calculation Engine
+- **Centralized Pricing Config (`src/data/pricingConfig.js`):** Separated pricing data from calculation logic across 6 providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, Together AI) with 3 tiers each, per-1M input/output token rates, caching/batch support flags, official source URLs, verification date (`2026-12-18`), and explicit `null` handling for unavailable prices.
+- **Deterministic Cost Engine (`src/utils/calculateWorkloadCost.js`):** Replaced inline pricing with pure JavaScript calculations (zero LLM arithmetic), adding `calculateBaseTokenCost()`, `recommendModelForWorkload()`, `calculateWorkloadCost()`, and `calculatePortfolioSummary()` with sequential optimization to prevent double counting:
+  1. Model Routing / Downgrade (respects `qualityRequirement`)
+  2. Prompt Caching (only when `supportsCaching` is `true`)
+  3. Batch Processing (only on remaining non-cached eligible tokens when `supportsBatch` is `true`)
+  4. Meterline Committed Capacity (20% assignment assumption applied to remaining cost)
+  Includes non-negative guards, annual savings, and honest `pricingAvailable: false` states. Switched imports to relative paths so the engine runs natively in both Next.js and Node.js.
+- **Cost Comparison UI (`src/components/workload/CostComparisonPanel.js`):** Added annual savings, committed-capacity (20% assumption) breakdown, applied strategy labels, unavailable pricing notices, and fixed UTF-8 separator characters (`•`, `→`).
+- **Automated Unit Tests (`tests/costEngine.test.mjs`):** Added 9 zero-dependency unit tests via Node's built-in `node --test` runner (Node.js `v24.11.1`) covering input/output token math, monthly/annual totals, quality-gated routing, caching/batch eligibility, 20% committed capacity assumption, double-counting prevention, non-negative savings, and missing-pricing handling. Result: **9/9 passed, 0 failed**.
+- **Documentation:** Added `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `ARCHITECTURE.md`, and `TESTS.md`.
+- **Verification & Git:** Production build compiled via `npm run build` (`next build`), and Day 4 changes were committed and pushed to `origin/main` (`feat: implement deterministic LLM cost optimization engine`).
