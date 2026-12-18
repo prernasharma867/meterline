@@ -3,8 +3,10 @@
 import { calculatePortfolioSummary } from "@/utils/calculateWorkloadCost";
 
 function formatUsd(amount) {
-  const safe = Number.isFinite(amount) ? amount : 0;
-  return `$${safe.toLocaleString("en-US", {
+  if (amount === null || amount === undefined || !Number.isFinite(amount)) {
+    return "Unavailable";
+  }
+  return `$${amount.toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -21,8 +23,9 @@ export default function CostComparisonPanel({ workloads }) {
       <div className="cost-panel-header">
         <h2 className="section-heading">Cost &amp; Optimization Comparison</h2>
         <p className="section-subtitle">
-          Deterministic monthly estimates based on token volume, quality bar,
-          repeated prefix caching, and batch eligibility.
+          Deterministic monthly and annual estimates from token volume, routing
+          rules, caching/batch support, and an assumed 20% Meterline committed
+          capacity discount (assignment assumption, not a verified provider offer).
         </p>
       </div>
 
@@ -36,6 +39,18 @@ export default function CostComparisonPanel({ workloads }) {
         </div>
       ) : (
         <>
+          {summary.unavailableCount > 0 && (
+            <div className="empty-state-box" role="status">
+              <p className="empty-state-title">
+                {summary.unavailableCount} workload(s) missing verified pricing
+              </p>
+              <p className="empty-state-copy">
+                Excluded from totals rather than defaulting to zero or fabricated
+                rates.
+              </p>
+            </div>
+          )}
+
           <div className="cost-summary-grid">
             <div className="summary-metric-card">
               <span className="summary-label">Baseline / Month</span>
@@ -56,6 +71,13 @@ export default function CostComparisonPanel({ workloads }) {
               <strong className="summary-value summary-value-savings">
                 {formatUsd(summary.totalMonthlySavings)} (
                 {summary.totalSavingsPct.toFixed(1)}%)
+              </strong>
+            </div>
+
+            <div className="summary-metric-card">
+              <span className="summary-label">Est. Annual Savings</span>
+              <strong className="summary-value summary-value-savings">
+                {formatUsd(summary.totalAnnualSavings)}
               </strong>
             </div>
           </div>
@@ -81,6 +103,12 @@ export default function CostComparisonPanel({ workloads }) {
                   {formatUsd(summary.totalBatchSavings)}
                 </strong>
               </div>
+              <div className="lever-chip">
+                <span className="lever-title">Committed Capacity (20%*)</span>
+                <strong className="lever-amount">
+                  {formatUsd(summary.totalCommittedCapacitySavings)}
+                </strong>
+              </div>
             </div>
           </div>
 
@@ -100,13 +128,28 @@ export default function CostComparisonPanel({ workloads }) {
                     </h3>
                   </div>
                   <span className="savings-pill">
-                    Save {formatUsd(item.monthlySavings)}/mo
+                    {item.pricingAvailable
+                      ? `Save ${formatUsd(item.monthlySavings)}/mo`
+                      : "Pricing Unavailable"}
                   </span>
                 </div>
 
                 <p className="comparison-reason">{item.recommendationReason}</p>
 
+                {item.appliedStrategies?.length > 0 && (
+                  <p className="comparison-reason">
+                    Strategies: {item.appliedStrategies.join(" • ")}
+                  </p>
+                )}
+
                 <dl className="comparison-metrics-row">
+                  <div>
+                    <dt>Monthly In / Out Tokens</dt>
+                    <dd>
+                      {item.monthlyInputTokens.toLocaleString("en-US")} /{" "}
+                      {item.monthlyOutputTokens.toLocaleString("en-US")}
+                    </dd>
+                  </div>
                   <div>
                     <dt>Baseline Cost</dt>
                     <dd>{formatUsd(item.baselineCost)}</dd>
@@ -116,12 +159,8 @@ export default function CostComparisonPanel({ workloads }) {
                     <dd>{formatUsd(item.optimizedCost)}</dd>
                   </div>
                   <div>
-                    <dt>Prefix Cache Savings</dt>
-                    <dd>{formatUsd(item.prefixSavings)}</dd>
-                  </div>
-                  <div>
-                    <dt>Batch Savings</dt>
-                    <dd>{formatUsd(item.batchSavings)}</dd>
+                    <dt>Annual Savings</dt>
+                    <dd>{formatUsd(item.annualSavings)}</dd>
                   </div>
                 </dl>
               </li>
