@@ -1,9 +1,11 @@
+
+
 import {
   PROVIDERS,
   TASK_TYPES,
   QUALITY_REQUIREMENTS,
   getModelsByProvider,
-} from "@/data/modelCatalog";
+} from "../data/modelCatalog.js";
 
 const VALID_PROVIDER_IDS = new Set(PROVIDERS.map((p) => p.id));
 const VALID_TASK_TYPES = new Set(TASK_TYPES.map((t) => t.value || t));
@@ -19,10 +21,6 @@ function isPercentage(val) {
   return isNonNegativeNumber(val) && val <= 100;
 }
 
-/**
- * Validates and normalizes raw Gemini output into safe draft objects
- * compatible with Day 2's WorkloadManager and CostComparisonPanel.
- */
 export function validateAiExtractionResponse(rawData) {
   if (!rawData || typeof rawData !== "object") {
     return {
@@ -54,30 +52,36 @@ export function validateAiExtractionResponse(rawData) {
     if (!item || typeof item !== "object") continue;
 
     const warnings = [];
+
     const inferredFields = Array.isArray(item.inferredFields)
       ? item.inferredFields.filter((f) => typeof f === "string")
       : [];
 
-    // Provider & Model check against existing modelCatalog.js
     const providerId = VALID_PROVIDER_IDS.has(item.providerId)
       ? item.providerId
       : "";
+
     if (!providerId) {
-      warnings.push("Provider was unspecified or unsupported — please select one.");
+      warnings.push(
+        "Provider was unspecified or unsupported — please select one."
+      );
     }
 
     let modelId = "";
+
     if (providerId) {
       const models = getModelsByProvider(providerId);
       const modelExists = models.some((m) => m.id === item.modelId);
+
       if (modelExists) {
         modelId = item.modelId;
       } else {
-        warnings.push("Model was unspecified or unsupported — please select one.");
+        warnings.push(
+          "Model was unspecified or unsupported — please select one."
+        );
       }
     }
 
-    // Numeric fields (never invent; keep empty string if missing/invalid)
     const requestsPerMonth =
       typeof item.requestsPerMonth === "number" &&
       Number.isFinite(item.requestsPerMonth) &&
@@ -93,8 +97,13 @@ export function validateAiExtractionResponse(rawData) {
       ? Math.round(item.outputTokens)
       : "";
 
-    const taskType = VALID_TASK_TYPES.has(item.taskType) ? item.taskType : "";
-    const qualityRequirement = VALID_QUALITY_LEVELS.has(item.qualityRequirement)
+    const taskType = VALID_TASK_TYPES.has(item.taskType)
+      ? item.taskType
+      : "";
+
+    const qualityRequirement = VALID_QUALITY_LEVELS.has(
+      item.qualityRequirement
+    )
       ? item.qualityRequirement
       : "";
 
