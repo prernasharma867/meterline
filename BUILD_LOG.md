@@ -59,3 +59,8 @@
 - **Automated Unit Tests (`tests/costEngine.test.mjs`):** Added 9 zero-dependency unit tests via Node's built-in `node --test` runner (Node.js `v24.11.1`) covering input/output token math, monthly/annual totals, quality-gated routing, caching/batch eligibility, 20% committed capacity assumption, double-counting prevention, non-negative savings, and missing-pricing handling. Result: **9/9 passed, 0 failed**.
 - **Documentation:** Added `PRICING_SOURCES.md`, `MODEL_TIERS.md`, `ARCHITECTURE.md`, and `TESTS.md`.
 - **Verification & Git:** Production build compiled via `npm run build` (`next build`), and Day 4 changes were committed and pushed to `origin/main` (`feat: implement deterministic LLM cost optimization engine`).
+## Day 5 - Supabase Persistence, Shareable Reports & Gemini Guard (686dc83)
+- Added server-side Supabase client (`src/utils/supabaseServer.js`) and lead validation (`src/utils/validateLead.js`).
+- Implemented lead capture (`POST /api/leads`, `src/components/LeadCaptureForm.js`) and verified end-to-end persistence in `leads`.
+- Implemented shareable cost reports (`POST /api/reports`, `/r/[id]` with `<Suspense>` for Next.js Cache Components, and `ShareReportButton` wired into `CostComparisonPanel.js`).
+- Added `src/utils/geminiGuard.js` enforcing a $5.00/day UTC spending cap and logging usage to `api_usage_logs` in `POST /api/extract-workloads`.
