@@ -64,3 +64,9 @@
 - Implemented lead capture (`POST /api/leads`, `src/components/LeadCaptureForm.js`) and verified end-to-end persistence in `leads`.
 - Implemented shareable cost reports (`POST /api/reports`, `/r/[id]` with `<Suspense>` for Next.js Cache Components, and `ShareReportButton` wired into `CostComparisonPanel.js`).
 - Added `src/utils/geminiGuard.js` enforcing a $5.00/day UTC spending cap and logging usage to `api_usage_logs` in `POST /api/extract-workloads`.
+## Day 5 - Supabase Persistence, Shareable Reports, Resend & Gemini Guard (686dc83)
+- Added server-side Supabase client (`src/utils/supabaseServer.js`) and lead validation (`src/utils/validateLead.js`).
+- Implemented lead capture (`POST /api/leads`, `src/components/LeadCaptureForm.js`) and verified end-to-end persistence in Supabase `public.leads`.
+- Configured Resend owner notifications in `POST /api/leads` using `RESEND_API_KEY` and `OWNER_NOTIFICATION_EMAIL` (verified live email delivery).
+- Implemented shareable cost reports (`POST /api/reports`, `/r/[id]` wrapped in `<Suspense>` for Next.js 16 Cache Components, and `ShareReportButton` inside `CostComparisonPanel.js`).
+- Added `src/utils/geminiGuard.js` enforcing a $5.00/day UTC spending cap and logging usage to `api_usage_logs` in `POST /api/extract-workloads`.
