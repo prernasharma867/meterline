@@ -34,3 +34,16 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+---
+
+## Live Deployment & Submission Links (Day 6)
+- **Live App (Vercel):** https://meterline-qqfo.vercel.app/
+- **Sample Public Report:** https://meterline-qqfo.vercel.app/r/87f8b596-50d5-45b5-8e05-541b4f73cf11
+- **GitHub Repository:** https://github.com/prernasharma867/meterline
+- **CI Workflow:** `.github/workflows/ci.yml` (`npm ci`, `npm test`, `npm run build`)
+- **Demo Video & Screenshots:** Add your 8 UI screenshots and 2-3 minute walkthrough link before final form submission.
+
+## Documentation Index
+- Core & Engineering: `README.md`, `ARCHITECTURE.md`, `BUILD_LOG.md`, `TESTS.md`, `PROMPTS.md`, `MODEL_TIERS.md`, `PRICING_SOURCES.md`
+- Product, GTM & Discovery: `RETRO.md`, `GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`, `CUSTOMER_CONVERSATIONS.md`
