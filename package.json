@@ -3,18 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
- "scripts": {
-  "dev": "next dev",
-  "build": "next build",
-  "start": "next start",
-  "lint": "eslint",
-  "test": "node --test"
-},
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test"
+  },
   "dependencies": {
     "@google/genai": "^3.11.1",
+    "@supabase/supabase-js": "^2.120.1",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "resend": "^6.50.0"
   },
   "devDependencies": {
     "eslint": "^10",

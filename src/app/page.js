@@ -1,4 +1,5 @@
 import WorkloadManager from "@/components/workload/WorkloadManager";
+import LeadCaptureForm from "@/components/LeadCaptureForm";
 
 export default function HomePage() {
   return (
@@ -13,6 +14,8 @@ export default function HomePage() {
       </section>
 
       <WorkloadManager />
+
+      <LeadCaptureForm sourceContext="calculator-results" />
     </main>
   );
 }

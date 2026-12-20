@@ -1,6 +1,7 @@
 "use client";
 
 import { calculatePortfolioSummary } from "@/utils/calculateWorkloadCost";
+import ShareReportButton from "@/components/ShareReportButton";
 
 function formatUsd(amount) {
   if (amount === null || amount === undefined || !Number.isFinite(amount)) {
@@ -14,6 +15,13 @@ function formatUsd(amount) {
 
 export default function CostComparisonPanel({ workloads }) {
   const summary = calculatePortfolioSummary(workloads);
+
+  const reportWorkloads = summary.items.map((item, idx) => ({
+    name: item.taskType ? `${item.taskType} #${idx + 1}` : `Workload ${idx + 1}`,
+    provider: item.providerLabel || "unknown",
+    model: item.recommendedModelLabel || item.currentModelLabel || "",
+    monthlyCost: Number.isFinite(item.optimizedCost) ? item.optimizedCost : 0,
+  }));
 
   return (
     <section
@@ -82,6 +90,14 @@ export default function CostComparisonPanel({ workloads }) {
             </div>
           </div>
 
+          <div style={{ margin: "1rem 0 1.25rem" }}>
+            <ShareReportButton
+              baselineMonthly={summary.totalBaselineCost}
+              optimizedMonthly={summary.totalOptimizedCost}
+              workloads={reportWorkloads}
+            />
+          </div>
+
           <div className="savings-levers-box" aria-label="Savings breakdown by lever">
             <p className="levers-heading">Savings Breakdown by Lever</p>
             <div className="savings-levers-grid">
@@ -118,12 +134,12 @@ export default function CostComparisonPanel({ workloads }) {
                 <div className="comparison-card-top">
                   <div>
                     <span className="workload-index-badge">
-                      Workload #{index + 1} • {item.taskType}
+                      Workload #{index + 1} {"\u2022"} {item.taskType}
                     </span>
                     <h3 className="comparison-card-title">
                       {item.providerLabel}: {item.currentModelLabel}
                       {item.modelSwitched
-                        ? ` → ${item.recommendedModelLabel}`
+                        ? ` \u2192 ${item.recommendedModelLabel}`
                         : " (Kept)"}
                     </h3>
                   </div>
@@ -138,7 +154,7 @@ export default function CostComparisonPanel({ workloads }) {
 
                 {item.appliedStrategies?.length > 0 && (
                   <p className="comparison-reason">
-                    Strategies: {item.appliedStrategies.join(" • ")}
+                    Strategies: {item.appliedStrategies.join(" \u2022 ")}
                   </p>
                 )}
 

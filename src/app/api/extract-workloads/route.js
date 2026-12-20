@@ -6,9 +6,19 @@ import {
   QUALITY_REQUIREMENTS,
 } from "@/data/modelCatalog";
 import { validateAiExtractionResponse } from "@/utils/validateAiWorkloads";
+import { assertGeminiBudget, logGeminiUsage } from "@/utils/geminiGuard";
 
 const MAX_DESCRIPTION_LENGTH = 2000;
 const REQUEST_TIMEOUT_MS = 15000;
+const ESTIMATED_REQUEST_COST_USD = 0.002;
+
+function getClientKey(request) {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0].trim().slice(0, 80);
+  const realIp = request.headers.get("x-real-ip");
+  if (realIp) return realIp.trim().slice(0, 80);
+  return "anonymous";
+}
 
 function buildSystemInstruction() {
   const providerList = PROVIDERS.map((p) => {
@@ -103,6 +113,19 @@ export async function POST(request) {
       );
     }
 
+    // Server-side $5/day UTC spending cap backed by Supabase api_usage_logs
+    const budget = await assertGeminiBudget(ESTIMATED_REQUEST_COST_USD);
+    if (!budget.allowed) {
+      return NextResponse.json(
+        {
+          error: budget.error,
+          spendUsd: budget.spendUsd,
+          capUsd: budget.capUsd,
+        },
+        { status: budget.status }
+      );
+    }
+
     const ai = new GoogleGenAI({ apiKey });
 
     const timeoutPromise = new Promise((_, reject) =>
@@ -124,6 +147,12 @@ export async function POST(request) {
 
     const response = await Promise.race([geminiPromise, timeoutPromise]);
     const rawText = response.text;
+
+    await logGeminiUsage({
+      route: "/api/extract-workloads",
+      clientKey: getClientKey(request),
+      estimatedCostUsd: ESTIMATED_REQUEST_COST_USD,
+    });
 
     let parsed;
     try {
